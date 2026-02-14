@@ -1,0 +1,113 @@
+{
+  "gsc_defaults": [
+    {"id": 1, "name": "数据通讯", "default_score": 0, "description": "系统与其他系统的数据交互复杂度"},
+    {"id": 2, "name": "分布式数据处理", "default_score": 0, "description": "数据分布处理的程度"},
+    {"id": 3, "name": "性能", "default_score": 0, "description": "响应时间、吞吐量要求"},
+    {"id": 4, "name": "大量使用配置", "default_score": 0, "description": "硬件资源限制程度"},
+    {"id": 5, "name": "事务率", "default_score": 0, "description": "事务处理频率要求"},
+    {"id": 6, "name": "在线数据输入", "default_score": 0, "description": "在线输入数据的比例和复杂度"},
+    {"id": 7, "name": "最终用户效率", "default_score": 0, "description": "用户界面友好性要求"},
+    {"id": 8, "name": "在线更新", "default_score": 0, "description": "在线更新ILF的复杂度"},
+    {"id": 9, "name": "复杂处理", "default_score": 0, "description": "业务逻辑复杂度"},
+    {"id": 10, "name": "重用性", "default_score": 0, "description": "代码/组件重用要求"},
+    {"id": 11, "name": "安装便捷性", "default_score": 0, "description": "安装部署的复杂度"},
+    {"id": 12, "name": "操作便捷性", "default_score": 0, "description": "运维操作的便捷性"},
+    {"id": 13, "name": "多地点", "default_score": 0, "description": "多地点部署要求"},
+    {"id": 14, "name": "便于变更", "default_score": 0, "description": "系统变更的灵活性要求"}
+  ],
+  "complexity_matrices": {
+    "ilf_eif": {
+      "description": "ILF/EIF 复杂度矩阵",
+      "det_ranges": [
+        {"min": 1, "max": 19, "label": "1-19 DET"},
+        {"min": 20, "max": 50, "label": "20-50 DET"},
+        {"min": 51, "max": 999, "label": "51+ DET"}
+      ],
+      "ret_ranges": [
+        {"min": 1, "max": 1, "label": "1 RET"},
+        {"min": 2, "max": 5, "label": "2-5 RET"},
+        {"min": 6, "max": 999, "label": "6+ RET"}
+      ],
+      "matrix": [
+        ["低", "低", "中"],
+        ["低", "中", "高"],
+        ["中", "高", "高"]
+      ]
+    },
+    "ei": {
+      "description": "EI 复杂度矩阵",
+      "det_ranges": [
+        {"min": 1, "max": 4, "label": "1-4 DET"},
+        {"min": 5, "max": 15, "label": "5-15 DET"},
+        {"min": 16, "max": 999, "label": "16+ DET"}
+      ],
+      "ftr_ranges": [
+        {"min": 0, "max": 1, "label": "0-1 FTR"},
+        {"min": 2, "max": 2, "label": "2 FTR"},
+        {"min": 3, "max": 999, "label": "3+ FTR"}
+      ],
+      "matrix": [
+        ["低", "低", "中"],
+        ["低", "中", "高"],
+        ["中", "高", "高"]
+      ]
+    },
+    "eo_eq": {
+      "description": "EO/EQ 复杂度矩阵",
+      "det_ranges": [
+        {"min": 1, "max": 5, "label": "1-5 DET"},
+        {"min": 6, "max": 19, "label": "6-19 DET"},
+        {"min": 20, "max": 999, "label": "20+ DET"}
+      ],
+      "ftr_ranges": [
+        {"min": 0, "max": 1, "label": "0-1 FTR"},
+        {"min": 2, "max": 3, "label": "2-3 FTR"},
+        {"min": 4, "max": 999, "label": "4+ FTR"}
+      ],
+      "matrix": [
+        ["低", "低", "中"],
+        ["低", "中", "高"],
+        ["中", "高", "高"]
+      ]
+    }
+  },
+  "fp_values": {
+    "ILF": {"低": 7, "中": 10, "高": 15},
+    "EIF": {"低": 5, "中": 7, "高": 10},
+    "EI": {"低": 3, "中": 4, "高": 6},
+    "EO": {"低": 4, "中": 5, "高": 7},
+    "EQ": {"低": 3, "中": 4, "高": 6}
+  },
+  "productivity_reference": {
+    "new_development": {
+      "range": "0.5-1.0",
+      "description": "新开发项目，需求清晰度、技术栈、团队经验影响",
+      "factors": [
+        "需求文档完整性和清晰度",
+        "技术栈成熟度",
+        "团队经验和技能水平",
+        "项目复杂度"
+      ]
+    },
+    "enhancement": {
+      "range": "0.8-1.5",
+      "description": "增强项目，基于现有系统修改",
+      "factors": [
+        "现有系统架构质量",
+        "代码可维护性",
+        "文档完整性",
+        "对现有系统的熟悉程度"
+      ]
+    },
+    "maintenance": {
+      "range": "1.0-2.0",
+      "description": "维护项目，小范围修改",
+      "factors": [
+        "问题定位难度",
+        "修复范围",
+        "回归测试要求",
+        "系统稳定性要求"
+      ]
+    }
+  }
+}
